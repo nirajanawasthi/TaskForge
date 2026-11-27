@@ -7,3 +7,5 @@ staticfiles/
 media/
 .vscode/
 .idea/
+dev.sqlite3
+schema.yml
