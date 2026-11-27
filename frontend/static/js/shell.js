@@ -1,4 +1,5 @@
 import { h } from "./dom.js";
+import { statsSection } from "./dashboard.js";
 import { icon } from "./icons.js";
 
 const NAV = [
@@ -66,11 +67,7 @@ function dashboardView(state, org) {
   const name = state.me.first_name || state.me.email.split("@")[0];
   return h("section", {},
     pageHead(`${greeting()}, ${name}! \uD83D\uDC4B`, "Here's what's happening with your projects today.", true),
-    h("div", { class: "card" },
-      h("h2", {}, "Dashboard widgets"),
-      h("p", { class: "muted" },
-        `Connected to ${org.name} as ${ROLE_LABELS[org.my_role] || org.my_role}. Stat cards and charts arrive in the next step.`),
-    ),
+    statsSection(org),
   );
 }
 

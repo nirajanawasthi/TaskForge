@@ -17,5 +17,6 @@ class FrontendShellTests(TestCase):
             "js/shell.js",
             "js/dom.js",
             "js/icons.js",
+            "js/dashboard.js",
         ):
             self.assertIsNotNone(finders.find(path), path)
