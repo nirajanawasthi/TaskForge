@@ -27,11 +27,12 @@ DEMO_USERS = [
     ("priya", "priya@example.com", "Priya", "Thapa", Membership.Role.MEMBER),
 ]
 
+# name, description, status, due date offset in days
 PROJECTS = [
-    ("TaskForge Web App", "Development: the team task platform itself."),
-    ("Mobile App (Beta)", "Development: companion mobile app."),
-    ("Marketing Website", "Design: public website and landing pages."),
-    ("API Documentation", "Documentation: guides and endpoint reference."),
+    ("TaskForge Web App", "Development: the team task platform itself.", "in_progress", 38),
+    ("Mobile App (Beta)", "Development: companion mobile app.", "planning", 53),
+    ("Marketing Website", "Design: public website and landing pages.", "in_progress", 18),
+    ("API Documentation", "Documentation: guides and endpoint reference.", "review", 3),
 ]
 
 # project index, title, target status, priority, assignee key (or None), due offset in days (or None)
@@ -114,9 +115,15 @@ class Command(BaseCommand):
             roles[user.pk] = role
 
         projects = []
-        for name, description in PROJECTS:
+        for name, description, project_status, due_in in PROJECTS:
             project = create_project(
-                organization=org, user=owner, name=name, description=description, is_private=False
+                organization=org,
+                user=owner,
+                name=name,
+                description=description,
+                is_private=False,
+                status=project_status,
+                due_date=timezone.localdate() + timedelta(days=due_in),
             )
             for key, *_ in DEMO_USERS:
                 add_project_member(project=project, email=users[key].email)

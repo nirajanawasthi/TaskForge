@@ -1,3 +1,4 @@
+from django.db.models import Count, Q
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, permissions, status, viewsets
@@ -6,7 +7,6 @@ from rest_framework.generics import get_object_or_404
 from rest_framework.response import Response
 
 from .filters import ProjectFilter
-
 from .mixins import OrganizationScopedMixin, ProjectScopedMixin
 from .models import Project, ProjectMember
 from .permissions import CanManageProjects
@@ -37,9 +37,16 @@ class ProjectViewSet(
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return Project.objects.none()
-        return visible_projects(
-            user=self.request.user, membership=self.requesting_membership
-        ).select_related("created_by")
+        return (
+            visible_projects(
+                user=self.request.user, membership=self.requesting_membership
+            )
+            .select_related("created_by")
+            .annotate(
+                task_count=Count("tasks"),
+                done_count=Count("tasks", filter=Q(tasks__status="done")),
+            )
+        )
 
     def ensure_visible(self):
         super().ensure_visible()
@@ -52,6 +59,8 @@ class ProjectViewSet(
             user=self.request.user,
             **serializer.validated_data,
         )
+        serializer.instance.task_count = 0
+        serializer.instance.done_count = 0
 
 
 class ProjectMemberViewSet(

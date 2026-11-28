@@ -136,3 +136,9 @@ input:focus { border-color: #6d5df6; }
 .bar-track { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 4px; }
 .loading { color: var(--muted); padding: 24px 4px; }
+
+/* Sidebar fit fixes: no horizontal overflow, scroll when the window is short */
+.sidebar { overflow-x: hidden; overflow-y: auto; }
+.sidebar-foot { grid-template-columns: minmax(0, 1fr); }
+.user-card { min-width: 0; }
+@media (max-height: 760px) { .promo { display: none; } }

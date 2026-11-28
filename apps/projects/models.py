@@ -5,12 +5,22 @@ from apps.organizations.models import Organization
 
 
 class Project(models.Model):
+    class Status(models.TextChoices):
+        PLANNING = "planning", "Planning"
+        IN_PROGRESS = "in_progress", "In Progress"
+        REVIEW = "review", "Review"
+        COMPLETED = "completed", "Completed"
+
     organization = models.ForeignKey(
         Organization, on_delete=models.CASCADE, related_name="projects"
     )
     name = models.CharField(max_length=150)
     description = models.TextField(blank=True)
     is_private = models.BooleanField(default=False)
+    status = models.CharField(
+        max_length=20, choices=Status.choices, default=Status.PLANNING
+    )
+    due_date = models.DateField(null=True, blank=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,

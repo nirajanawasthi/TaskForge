@@ -11,9 +11,10 @@ class ProjectFilter(filters.FilterSet):
             ("name", "name"),
             ("created_at", "created_at"),
             ("updated_at", "updated_at"),
+            ("due_date", "due_date"),
         )
     )
 
     class Meta:
         model = Project
-        fields = ["is_private"]
+        fields = ["is_private", "status"]

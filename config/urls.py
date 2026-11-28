@@ -21,6 +21,22 @@ urlpatterns = [
         "api/organizations/<int:organization_pk>/reports/",
         include("apps.reports.urls"),
     ),
+    path(
+        "api/organizations/<int:organization_pk>/tasks/",
+        include("apps.tasks.org_urls"),
+    ),
+    path(
+        "api/organizations/<int:organization_pk>/activity/",
+        include("apps.activity_logs.org_urls"),
+    ),
+    path(
+        "api/organizations/<int:organization_pk>/tasks/",
+        include("apps.tasks.org_urls"),
+    ),
+    path(
+        "api/organizations/<int:organization_pk>/activity/",
+        include("apps.activity_logs.org_urls"),
+    ),
     path("api/organizations/", include("apps.organizations.urls")),
     path("api/notifications/", include("apps.notifications.urls")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),

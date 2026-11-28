@@ -34,3 +34,19 @@ class TaskSerializer(serializers.ModelSerializer):
         if value is not None and value < timezone.localdate():
             raise serializers.ValidationError("The due date cannot be in the past.")
         return value
+
+
+class OrganizationTaskSerializer(TaskSerializer):
+    project = serializers.CharField(source="project.name", read_only=True)
+    project_id = serializers.IntegerField(read_only=True)
+
+    class Meta(TaskSerializer.Meta):
+        fields = TaskSerializer.Meta.fields + ("project_id", "project")
+
+
+class OrganizationTaskSerializer(TaskSerializer):
+    project = serializers.CharField(source="project.name", read_only=True)
+    project_id = serializers.IntegerField(read_only=True)
+
+    class Meta(TaskSerializer.Meta):
+        fields = TaskSerializer.Meta.fields + ("project_id", "project")

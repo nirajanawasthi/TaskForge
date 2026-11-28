@@ -31,6 +31,8 @@ ENDPOINTS = [
     ("activity_logs:activity-list", ("org", "project", "task")),
     ("reports:dashboard", ("org",)),
     ("reports:overdue", ("org",)),
+    ("org_tasks:list", ("org",)),
+    ("org_activity:list", ("org",)),
 ]
 
 # A real user, so a leaky endpoint would visibly succeed in adding them.

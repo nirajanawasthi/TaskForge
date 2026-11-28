@@ -5,6 +5,8 @@ from .models import Project, ProjectMember
 
 class ProjectSerializer(serializers.ModelSerializer):
     created_by = serializers.EmailField(source="created_by.email", read_only=True)
+    task_count = serializers.IntegerField(read_only=True)
+    done_count = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Project
@@ -13,6 +15,10 @@ class ProjectSerializer(serializers.ModelSerializer):
             "name",
             "description",
             "is_private",
+            "status",
+            "due_date",
+            "task_count",
+            "done_count",
             "created_by",
             "created_at",
             "updated_at",
