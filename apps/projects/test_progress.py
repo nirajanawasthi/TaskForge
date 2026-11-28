@@ -105,3 +105,10 @@ class ProjectProgressTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["task_count"], 0)
         self.assertEqual(response.data["done_count"], 0)
+
+    def test_list_is_ordered_by_name_even_when_counts_are_annotated(self):
+        self.make_project("Zulu", ["done"])
+        self.make_project("Aardvark", [])
+        self.client.force_authenticate(self.admin)
+        names = [p["name"] for p in self.client.get(self.list_url).data["results"]]
+        self.assertEqual(names, sorted(names))

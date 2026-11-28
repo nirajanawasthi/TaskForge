@@ -46,6 +46,7 @@ class ProjectViewSet(
                 task_count=Count("tasks"),
                 done_count=Count("tasks", filter=Q(tasks__status="done")),
             )
+            .order_by("name", "id")
         )
 
     def ensure_visible(self):
